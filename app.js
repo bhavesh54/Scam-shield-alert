@@ -1,0 +1,474 @@
+const UI_TEXT = {
+  en: {
+    brandSub: "Interactive Cyber Scam Simulator",
+    topCreatorTag: "CREATOR",
+    bottomCreatorTag: "PROJECT BY",
+    badgePill: "Live Audience Simulator • Mobile & Stage Ready",
+    heroTitle: "Spot Real Cyber Scams Before They Trap You",
+    heroDesc:
+      "Choose a realistic scam scenario below. Test your decision on your phone, see how scammers pressure victims, and learn the exact red flags.",
+    scoreLabel: "Safety Score",
+    intelHeading: "Key Red Flags & Rule",
+    intelPlaceholder:
+      "Make a choice in the simulation to inspect how the scam works and how to stay safe.",
+    helplineTitle: "India Cyber Helpline",
+    helplineText:
+      "<strong>1930</strong> or <strong>cybercrime.gov.in</strong> — Report financial cyber fraud immediately.",
+    resetBtn: "Restart Scenario",
+    footerNote: "Cybersecurity Awareness Project • Built for Live Public Demonstration",
+    scammerSender: "SCAMMER",
+    userSender: "YOU / AUDIENCE",
+    systemSender: "SIMULATION COMPLETE",
+    completeText: (score) =>
+      `Final Safety Score: ${score}/100. Tap "Restart Scenario" to test again with the audience.`,
+    safeVerdict: "✓ Safe Decision (−0 pts)",
+    riskVerdict: (penalty) => `⚠ High-Risk Trap (−${penalty} pts)`
+  },
+  hi: {
+    brandSub: "इंटरैक्टिव साइबर स्कैम सिम्युलेटर",
+    topCreatorTag: "निर्माता",
+    bottomCreatorTag: "प्रोजेक्ट निर्माता",
+    badgePill: "लाइव ऑडियंस सिम्युलेटर • मोबाइल और स्टेज के लिए तैयार",
+    heroTitle: "फंसने से पहले असली साइबर स्कैम को पहचानें",
+    heroDesc:
+      "नीचे दिए गए असली जैसे स्कैम में से कोई एक चुनें। अपने फ़ोन पर फैसला आज़माएं, देखें ठग कैसे दबाव बनाते हैं, और मुख्य खतरे के संकेत सीखें।",
+    scoreLabel: "सुरक्षा स्कोर",
+    intelHeading: "मुख्य खतरे के संकेत और नियम",
+    intelPlaceholder:
+      "यह समझने के लिए कि ठगी कैसे होती है और कैसे बचें, सिम्युलेटर में कोई विकल्प चुनें।",
+    helplineTitle: "भारत साइबर हेल्पलाइन",
+    helplineText:
+      "<strong>1930</strong> या <strong>cybercrime.gov.in</strong> — वित्तीय साइबर धोखाधड़ी की तुरंत शिकायत करें।",
+    resetBtn: "फिर से शुरू करें",
+    footerNote: "साइबर सुरक्षा जागरूकता प्रोजेक्ट • लाइव पब्लिक डेमो के लिए तैयार",
+    scammerSender: "ठग / स्कैमर",
+    userSender: "आप / दर्शक",
+    systemSender: "सिमुलेशन पूरा हुआ",
+    completeText: (score) =>
+      `अंतिम सुरक्षा स्कोर: ${score}/100। दर्शक के साथ दोबारा आज़माने के लिए "फिर से शुरू करें" दबाएं।`,
+    safeVerdict: "✓ सुरक्षित निर्णय (−0 अंक)",
+    riskVerdict: (penalty) => `⚠ उच्च जोखिम वाला जाल (−${penalty} अंक)`
+  }
+};
+
+const SCENARIOS = {
+  en: [
+    {
+      id: "digital-arrest",
+      tabLabel: "1. Digital Arrest Call",
+      kicker: "SCENARIO 01 • VIDEO CALL & FEAR TRAP",
+      title: "Fake Cyber Crime Officer Threatening 'Digital Arrest'",
+      steps: [
+        {
+          scammer:
+            "Unknown Video Call: 'I am calling from Cyber Crime Cell. Your Aadhaar is linked to illegal money laundering. Stay on video call—do not disconnect or tell anyone!'",
+          choices: [
+            {
+              text: "Panic and stay on video call while sharing Aadhaar/bank details",
+              safe: false,
+              penalty: 40,
+              redFlag:
+                "There is NO concept of 'Digital Arrest' in law. Police/courts never conduct official interrogation or demand money over WhatsApp/Skype video calls.",
+              nextStep: 1
+            },
+            {
+              text: "Disconnect the call immediately, block number, and verify via official channels / 1930",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "Scammers create artificial urgency and isolation ('don't tell family') so victims cannot verify the lie.",
+              nextStep: 1
+            }
+          ]
+        },
+        {
+          scammer:
+            "Caller: 'If you don't transfer a refundable security deposit right now, an arrest warrant will be issued in 15 minutes!'",
+          choices: [
+            {
+              text: "Transfer money to 'clear' the case",
+              safe: false,
+              penalty: 60,
+              redFlag:
+                "Law enforcement agencies NEVER ask citizens to transfer money to a bank account or UPI ID to settle a case.",
+              nextStep: null
+            },
+            {
+              text: "Refuse payment, save call details, and report on 1930 / cybercrime.gov.in",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "Cutting off financial demand immediately stops the scammer's main goal.",
+              nextStep: null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "upi-pin-trap",
+      tabLabel: "2. UPI Collect Trap",
+      kicker: "SCENARIO 02 • PAYMENT REQUEST TRICK",
+      title: "Buyer Sending UPI Collect Request 'To Pay You'",
+      steps: [
+        {
+          scammer:
+            "Online Buyer: 'I am sending Rs 2,500 for your item. Accept the UPI request and enter your UPI PIN to receive money.'",
+          choices: [
+            {
+              text: "Open UPI app, approve request, and enter UPI PIN",
+              safe: false,
+              penalty: 50,
+              redFlag:
+                "Entering your UPI PIN ALWAYS debits (deducts) money from your account—you NEVER need a PIN to receive money.",
+              nextStep: null
+            },
+            {
+              text: "Decline the request and explain that receiving money needs no PIN",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "Scammers misuse 'Collect Requests' and fake QR codes to trick sellers into paying instead of getting paid.",
+              nextStep: null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "fake-parcel",
+      tabLabel: "3. Fake Courier Link",
+      kicker: "SCENARIO 03 • PHISHING DOMAIN & FEE",
+      title: "SMS Claiming Customs Held Your International Parcel",
+      steps: [
+        {
+          scammer:
+            "SMS: 'IndiaPost/Customs alert: Parcel held due to incomplete address. Pay Rs 49 on http://indiapost-track-verify.xyz/pay'",
+          choices: [
+            {
+              text: "Click the .xyz link and enter card details + OTP",
+              safe: false,
+              penalty: 50,
+              redFlag:
+                "Lookalike domains (.xyz instead of official government/courier domains) and small 'processing fees' harvest card numbers and CVV/OTP.",
+              nextStep: null
+            },
+            {
+              text: "Ignore the link and check tracking directly on the official website/app",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "Never pay urgent small fees through unverified SMS/WhatsApp links.",
+              nextStep: null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  hi: [
+    {
+      id: "digital-arrest",
+      tabLabel: "1. डिजिटल अरेस्ट कॉल",
+      kicker: "परिदृश्य 01 • वीडियो कॉल और डर का जाल",
+      title: "'डिजिटल अरेस्ट' की धमकी देता नकली साइबर क्राइम अधिकारी",
+      steps: [
+        {
+          scammer:
+            "अज्ञात वीडियो कॉल: 'मैं साइबर क्राइम सेल से बोल रहा हूँ। आपका आधार अवैध मनी लॉन्ड्रिंग से जुड़ा है। वीडियो कॉल पर बने रहें—काटें नहीं और किसी को न बताएं!'",
+          choices: [
+            {
+              text: "घबरा जाएं, कॉल पर बने रहें और आधार/बैंक जानकारी साझा करें",
+              safe: false,
+              penalty: 40,
+              redFlag:
+                "कानून में 'डिजिटल अरेस्ट' जैसा कुछ नहीं होता। पुलिस या कोर्ट कभी WhatsApp या वीडियो कॉल पर पूछताछ या पैसे की मांग नहीं करते।",
+              nextStep: 1
+            },
+            {
+              text: "तुरंत कॉल काटें, नंबर ब्लॉक करें और 1930 या आधिकारिक माध्यम से जांचें",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "ठग नकली डर और अकेलेपन ('किसी को मत बताओ') का दबाव बनाते हैं ताकि पीड़ित सच्चाई न जांच सके।",
+              nextStep: 1
+            }
+          ]
+        },
+        {
+          scammer:
+            "कॉलर: 'यदि आपने अभी रिफंडेबल सिक्योरिटी डिपॉज़िट ट्रांसफर नहीं किया, तो 15 मिनट में गिरफ्तारी वारंट जारी हो जाएगा!'",
+          choices: [
+            {
+              text: "मामला 'रफ़ा-दफ़ा' करने के लिए पैसे भेज दें",
+              safe: false,
+              penalty: 60,
+              redFlag:
+                "कोई भी जांच एजेंसी या पुलिस किसी मामले को निपटाने के लिए बैंक खाते या UPI पर पैसे ट्रांसफर करने को नहीं कहती।",
+              nextStep: null
+            },
+            {
+              text: "पैसे देने से मना करें, कॉल विवरण सुरक्षित रखें और 1930 / cybercrime.gov.in पर रिपोर्ट करें",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "पैसे की मांग काटते ही ठग की सबसे बड़ी चाल नाकाम हो जाती है।",
+              nextStep: null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "upi-pin-trap",
+      tabLabel: "2. UPI कलेक्ट ट्रैप",
+      kicker: "परिदृश्य 02 • पेमेंट रिक्वेस्ट की चाल",
+      title: "खरीदार 'पैसे भेजने' के नाम पर UPI रिक्वेस्ट भेजता है",
+      steps: [
+        {
+          scammer:
+            "ऑनलाइन खरीदार: 'मैं आपके सामान के लिए ₹2,500 भेज रहा हूँ। पैसे पाने के लिए UPI रिक्वेस्ट स्वीकार करें और अपना UPI PIN डालें।'",
+          choices: [
+            {
+              text: "UPI ऐप खोलें, रिक्वेस्ट स्वीकार करें और UPI PIN डालें",
+              safe: false,
+              penalty: 50,
+              redFlag:
+                "UPI PIN डालने से हमेशा खाते से पैसे कटते (डेबिट होते) हैं—पैसे पाने के लिए कभी PIN की ज़रूरत नहीं होती।",
+              nextStep: null
+            },
+            {
+              text: "रिक्वेस्ट अस्वीकार करें और बताएं कि पैसे लेने में PIN नहीं लगता",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "ठग 'कलेक्ट रिक्वेस्ट' और नकली QR कोड का गलत इस्तेमाल करके बेचने वाले से ही पैसे कटवा लेते हैं।",
+              nextStep: null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "fake-parcel",
+      tabLabel: "3. नकली पार्सल लिंक",
+      kicker: "परिदृश्य 03 • फ़िशिंग लिंक और शुल्क",
+      title: "SMS में दावा कि कस्टम्स ने आपका पार्सल रोक लिया है",
+      steps: [
+        {
+          scammer:
+            "SMS: 'IndiaPost/कस्टम्स अलर्ट: अधूरे पते के कारण पार्सल रोका गया है। http://indiapost-track-verify.xyz/pay पर ₹49 शुल्क दें।'",
+          choices: [
+            {
+              text: ".xyz लिंक खोलें और कार्ड नंबर + OTP दर्ज करें",
+              safe: false,
+              penalty: 50,
+              redFlag:
+                "असली सरकारी/कोरियर साइट जैसी दिखने वाली नकली वेबसाइट (.xyz आदि) और छोटी 'प्रोसेसिंग फ़ीस' कार्ड व OTP चुराने का तरीका हैं।",
+              nextStep: null
+            },
+            {
+              text: "लिंक को नज़रअंदाज़ करें और केवल आधिकारिक वेबसाइट या ऐप पर ट्रैकिंग देखें",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "SMS या WhatsApp पर आए संदिग्ध लिंक के ज़रिए कभी जल्दबाज़ी में भुगतान न करें।",
+              nextStep: null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+let currentLang = "en";
+let currentScenarioIdx = 0;
+let currentStepIdx = 0;
+let safetyScore = 100;
+let historyLog = [];
+
+const langEnBtn = document.getElementById("langEnBtn");
+const langHiBtn = document.getElementById("langHiBtn");
+const tabsEl = document.getElementById("scenarioTabs");
+const kickerEl = document.getElementById("scenarioKicker");
+const titleEl = document.getElementById("scenarioTitle");
+const scoreEl = document.getElementById("safetyScore");
+const chatFeedEl = document.getElementById("chatFeed");
+const choicesAreaEl = document.getElementById("choicesArea");
+const intelCardEl = document.getElementById("intelCard");
+const resetBtnEl = document.getElementById("resetBtn");
+
+function applyStaticTranslations() {
+  const t = UI_TEXT[currentLang];
+  document.documentElement.lang = currentLang;
+  document.getElementById("brandSub").textContent = t.brandSub;
+  document.getElementById("topCreatorTag").textContent = t.topCreatorTag;
+  document.getElementById("bottomCreatorTag").textContent = t.bottomCreatorTag;
+  document.getElementById("badgePill").textContent = t.badgePill;
+  document.getElementById("heroTitle").textContent = t.heroTitle;
+  document.getElementById("heroDesc").textContent = t.heroDesc;
+  document.getElementById("scoreLabel").textContent = t.scoreLabel;
+  document.getElementById("intelHeading").textContent = t.intelHeading;
+  document.getElementById("helplineTitle").textContent = t.helplineTitle;
+  document.getElementById("helplineText").innerHTML = t.helplineText;
+  document.getElementById("resetBtn").textContent = t.resetBtn;
+  document.getElementById("footerNote").textContent = t.footerNote;
+
+  langEnBtn.classList.toggle("active", currentLang === "en");
+  langHiBtn.classList.toggle("active", currentLang === "hi");
+}
+
+function getScenario(lang, idx) {
+  return SCENARIOS[lang][idx];
+}
+
+function renderTabs() {
+  tabsEl.innerHTML = "";
+  SCENARIOS[currentLang].forEach((sc, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `tab-btn ${idx === currentScenarioIdx ? "active" : ""}`;
+    btn.textContent = sc.tabLabel;
+    btn.addEventListener("click", () => {
+      currentScenarioIdx = idx;
+      resetSimulation();
+    });
+    tabsEl.appendChild(btn);
+  });
+}
+
+function createBubbleElement(type, sender, text) {
+  const div = document.createElement("div");
+  div.className = `bubble ${type}`;
+  div.innerHTML = `<span class="bubble-sender">${sender}</span>${text}`;
+  return div;
+}
+
+function updateScoreDisplay() {
+  scoreEl.textContent = safetyScore;
+  scoreEl.style.color =
+    safetyScore >= 75 ? "var(--accent)" : safetyScore >= 40 ? "var(--warn)" : "var(--danger)";
+}
+
+function renderIntelPanel() {
+  const t = UI_TEXT[currentLang];
+  const lastChoiceEntry = [...historyLog].reverse().find((item) => item.type === "choice");
+
+  if (!lastChoiceEntry) {
+    intelCardEl.innerHTML = `<p class="muted" id="intelPlaceholder">${t.intelPlaceholder}</p>`;
+    return;
+  }
+
+  const stepObj = getScenario(currentLang, currentScenarioIdx).steps[lastChoiceEntry.stepIdx];
+  const choiceObj = stepObj.choices[lastChoiceEntry.choiceIdx];
+
+  intelCardEl.innerHTML = `
+    <div class="${choiceObj.safe ? "verdict-safe" : "verdict-risk"}">
+      ${choiceObj.safe ? t.safeVerdict : t.riskVerdict(choiceObj.penalty)}
+    </div>
+    <p>${choiceObj.redFlag}</p>
+  `;
+}
+
+function renderSimulationView() {
+  const t = UI_TEXT[currentLang];
+  const scenario = getScenario(currentLang, currentScenarioIdx);
+
+  kickerEl.textContent = scenario.kicker;
+  titleEl.textContent = scenario.title;
+  updateScoreDisplay();
+  renderIntelPanel();
+
+  chatFeedEl.innerHTML = "";
+  choicesAreaEl.innerHTML = "";
+
+  // Replay conversation history in current language
+  historyLog.forEach((entry) => {
+    if (entry.type === "scammer") {
+      const msg = getScenario(currentLang, currentScenarioIdx).steps[entry.stepIdx].scammer;
+      chatFeedEl.appendChild(createBubbleElement("scammer", t.scammerSender, msg));
+    } else if (entry.type === "choice") {
+      const choiceText =
+        getScenario(currentLang, currentScenarioIdx).steps[entry.stepIdx].choices[entry.choiceIdx]
+          .text;
+      chatFeedEl.appendChild(createBubbleElement("user", t.userSender, choiceText));
+    }
+  });
+
+  const step = scenario.steps[currentStepIdx];
+
+  if (!step) {
+    chatFeedEl.appendChild(
+      createBubbleElement("system", t.systemSender, t.completeText(safetyScore))
+    );
+    chatFeedEl.scrollTop = chatFeedEl.scrollHeight;
+    return;
+  }
+
+  const alreadyShownScammer = historyLog.some(
+    (entry) => entry.type === "scammer" && entry.stepIdx === currentStepIdx
+  );
+  if (!alreadyShownScammer) {
+    historyLog.push({ type: "scammer", stepIdx: currentStepIdx });
+  }
+  chatFeedEl.appendChild(createBubbleElement("scammer", t.scammerSender, step.scammer));
+
+  step.choices.forEach((choice, choiceIdx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice-btn";
+    btn.textContent = choice.text;
+    btn.addEventListener("click", () => handleChoice(step, choice, choiceIdx));
+    choicesAreaEl.appendChild(btn);
+  });
+
+  chatFeedEl.scrollTop = chatFeedEl.scrollHeight;
+}
+
+function handleChoice(step, choice, choiceIdx) {
+  const t = UI_TEXT[currentLang];
+  const activeStepIdx = currentStepIdx;
+
+  historyLog.push({ type: "choice", stepIdx: activeStepIdx, choiceIdx });
+  chatFeedEl.appendChild(createBubbleElement("user", t.userSender, choice.text));
+
+  if (!choice.safe) {
+    safetyScore = Math.max(0, safetyScore - choice.penalty);
+    updateScoreDisplay();
+  }
+
+  renderIntelPanel();
+  choicesAreaEl.innerHTML = "";
+
+  if (choice.nextStep !== null && choice.nextStep !== undefined) {
+    currentStepIdx = choice.nextStep;
+    setTimeout(renderSimulationView, 300);
+  } else {
+    currentStepIdx = getScenario(currentLang, currentScenarioIdx).steps.length;
+    renderSimulationView();
+  }
+}
+
+function setLanguage(lang) {
+  if (lang === currentLang) return;
+  currentLang = lang;
+  applyStaticTranslations();
+  renderTabs();
+  renderSimulationView();
+}
+
+function resetSimulation() {
+  currentStepIdx = 0;
+  safetyScore = 100;
+  historyLog = [];
+  applyStaticTranslations();
+  renderTabs();
+  renderSimulationView();
+}
+
+langEnBtn.addEventListener("click", () => setLanguage("en"));
+langHiBtn.addEventListener("click", () => setLanguage("hi"));
+resetBtnEl.addEventListener("click", resetSimulation);
+
+resetSimulation();

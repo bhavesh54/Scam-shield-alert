@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamShield Live — Interactive Cyber Scam Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TOP CREATOR THUMBNAIL / HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <span class="shield-icon" aria-hidden="true">🛡️</span>
+        <div>
+          <span class="brand-title">ScamShield Live</span>
+          <span class="brand-sub" id="brandSub">Interactive Cyber Scam Simulator</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" id="langEnBtn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="langHiBtn" data-lang="hi">हिंदी</button>
+        </div>
+
+        <div class="creator-thumbnail top-creator" aria-label="Created by Bhavesh Bhardwaj">
+          <span class="creator-avatar">BB</span>
+          <div class="creator-meta">
+            <span class="creator-tag" id="topCreatorTag">CREATOR</span>
+            <strong class="creator-name">Created by Bhavesh Bhardwaj</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-card">
+      <div class="badge-pill" id="badgePill">Live Audience Simulator • Mobile &amp; Stage Ready</div>
+      <h1 id="heroTitle">Spot Real Cyber Scams Before They Trap You</h1>
+      <p class="hero-desc" id="heroDesc">
+        Choose a realistic scam scenario below. Test your decision on your phone, see how scammers pressure victims, and learn the exact red flags.
+      </p>
+
+      <div class="scenario-tabs" id="scenarioTabs" role="tablist" aria-label="Scam Scenarios"></div>
+    </section>
+
+    <section class="simulator-grid">
+      <div class="simulator-panel">
+        <div class="panel-top">
+          <div>
+            <span class="scenario-kicker" id="scenarioKicker">SCENARIO</span>
+            <h2 id="scenarioTitle">Loading...</h2>
+          </div>
+          <div class="score-box">
+            <span id="scoreLabel">Safety Score</span>
+            <strong id="safetyScore">100</strong>
+          </div>
+        </div>
+
+        <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+
+        <div class="choices-area" id="choicesArea"></div>
+      </div>
+
+      <aside class="intel-panel">
+        <h3 id="intelHeading">Key Red Flags &amp; Rule</h3>
+        <div class="intel-card" id="intelCard">
+          <p class="muted" id="intelPlaceholder">Make a choice in the simulation to inspect how the scam works and how to stay safe.</p>
+        </div>
+
+        <div class="helpline-card">
+          <h4 id="helplineTitle">India Cyber Helpline</h4>
+          <p id="helplineText"><strong>1930</strong> or <strong>cybercrime.gov.in</strong> — Report financial cyber fraud immediately.</p>
+        </div>
+
+        <button class="reset-btn" id="resetBtn" type="button">Restart Scenario</button>
+      </aside>
+    </section>
+  </main>
+
+  <!-- BOTTOM CREATOR THUMBNAIL / FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="creator-thumbnail bottom-creator" aria-label="Created by Bhavesh Bhardwaj">
+        <span class="creator-avatar">BB</span>
+        <div class="creator-meta">
+          <span class="creator-tag" id="bottomCreatorTag">PROJECT BY</span>
+          <strong class="creator-name">Created by Bhavesh Bhardwaj</strong>
+        </div>
+      </div>
+      <p class="footer-note" id="footerNote">Cybersecurity Awareness Project • Built for Live Public Demonstration</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
