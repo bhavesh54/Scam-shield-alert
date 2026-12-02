@@ -1,39 +1,7 @@
 const UI_TEXT = {
-  en: {
-    brandSub: "Interactive Cyber Scam Simulator",
-    topCreatorTag: "CREATOR",
-    bottomCreatorTag: "PROJECT BY",
-    badgePill: "Live Audience Simulator • Mobile & Stage Ready",
-    heroTitle: "Spot Real Cyber Scams Before They Trap You",
-    heroDesc:
-      "Choose a realistic scam scenario below or paste any suspicious SMS/WhatsApp link in the Link Scanner to check if it looks fake or safe.",
-    scoreLabel: "Safety Score",
-    intelHeading: "Key Red Flags & Rule",
-    intelPlaceholder:
-      "Make a choice in the simulation to inspect how the scam works and how to stay safe.",
-    helplineTitle: "India Cyber Helpline",
-    helplineText:
-      "<strong>1930</strong> or <strong>cybercrime.gov.in</strong> — Report financial cyber fraud immediately.",
-    resetBtn: "Restart Scenario",
-    footerNote: "Cybersecurity Awareness Project • Built for Live Public Demonstration",
-    scammerSender: "SCAMMER",
-    userSender: "YOU / AUDIENCE",
-    systemSender: "SIMULATION COMPLETE",
-    completeText: (score) =>
-      `Final Safety Score: ${score}/100. Tap "Restart Scenario" to test again with the audience.`,
-    safeVerdict: "✓ Safe Decision (−0 pts)",
-    riskVerdict: (penalty) => `⚠ High-Risk Trap (−${penalty} pts)`,
-    scannerKicker: "LIVE URL SAFETY TOOL",
-    scannerHeading: "Suspicious Link Checker (Fake vs Real)",
-    scannerSub:
-      "Paste any link received via SMS, WhatsApp, or email to detect phishing domains, fake brand names, and scam patterns.",
-    urlPlaceholder: "Paste link here e.g. http://sbi-kyc-update.xyz/login",
-    scanBtn: "Check Link",
-    sampleLabel: "Try sample links:"
-  },
   hi: {
     brandSub: "इंटरैक्टिव साइबर स्कैम सिम्युलेटर",
-    topCreatorTag: "निर्माता",
+    topCreatorTag: "निर्माता / CREATOR",
     bottomCreatorTag: "प्रोजेक्ट निर्माता",
     badgePill: "लाइव ऑडियंस सिम्युलेटर • मोबाइल और स्टेज के लिए तैयार",
     heroTitle: "फंसने से पहले असली साइबर स्कैम को पहचानें",
@@ -61,125 +29,49 @@ const UI_TEXT = {
       "SMS, WhatsApp या ईमेल पर आए किसी भी लिंक को यहां पेस्ट करें और जानें कि वह नकली या जोखिम भरा तो नहीं है।",
     urlPlaceholder: "यहां लिंक पेस्ट करें जैसे http://sbi-kyc-update.xyz/login",
     scanBtn: "लिंक जांचें",
-    sampleLabel: "उदाहरण लिंक आज़माएं:"
+    sampleLabel: "उदाहरण लिंक आज़माएं:",
+    sampleFakeBank: "नकली बैंक लिंक",
+    sampleRealBank: "असली SBI",
+    sampleFakeParcel: "नकली पार्सल लिंक"
+  },
+  en: {
+    brandSub: "Interactive Cyber Scam Simulator",
+    topCreatorTag: "CREATOR / निर्माता",
+    bottomCreatorTag: "PROJECT BY",
+    badgePill: "Live Audience Simulator • Mobile & Stage Ready",
+    heroTitle: "Spot Real Cyber Scams Before They Trap You",
+    heroDesc:
+      "Choose a realistic scam scenario below or paste any suspicious SMS/WhatsApp link in the Link Scanner to check if it looks fake or safe.",
+    scoreLabel: "Safety Score",
+    intelHeading: "Key Red Flags & Rule",
+    intelPlaceholder:
+      "Make a choice in the simulation to inspect how the scam works and how to stay safe.",
+    helplineTitle: "India Cyber Helpline",
+    helplineText:
+      "<strong>1930</strong> or <strong>cybercrime.gov.in</strong> — Report financial cyber fraud immediately.",
+    resetBtn: "Restart Scenario",
+    footerNote: "Cybersecurity Awareness Project • Built for Live Public Demonstration",
+    scammerSender: "SCAMMER",
+    userSender: "YOU / AUDIENCE",
+    systemSender: "SIMULATION COMPLETE",
+    completeText: (score) =>
+      `Final Safety Score: ${score}/100. Tap "Restart Scenario" to test again with the audience.`,
+    safeVerdict: "✓ Safe Decision (−0 pts)",
+    riskVerdict: (penalty) => `⚠ High-Risk Trap (−${penalty} pts)`,
+    scannerKicker: "LIVE URL SAFETY TOOL",
+    scannerHeading: "Suspicious Link Checker (Fake vs Real)",
+    scannerSub:
+      "Paste any link received via SMS, WhatsApp, or email to detect phishing domains, fake brand names, and scam patterns.",
+    urlPlaceholder: "Paste link here e.g. http://sbi-kyc-update.xyz/login",
+    scanBtn: "Check Link",
+    sampleLabel: "Try sample links:",
+    sampleFakeBank: "Fake Bank Link",
+    sampleRealBank: "Official SBI",
+    sampleFakeParcel: "Fake Courier Link"
   }
 };
 
 const SCENARIOS = {
-  en: [
-    {
-      id: "digital-arrest",
-      tabLabel: "1. Digital Arrest Call",
-      kicker: "SCENARIO 01 • VIDEO CALL & FEAR TRAP",
-      title: "Fake Cyber Crime Officer Threatening 'Digital Arrest'",
-      steps: [
-        {
-          scammer:
-            "Unknown Video Call: 'I am calling from Cyber Crime Cell. Your Aadhaar is linked to illegal money laundering. Stay on video call—do not disconnect or tell anyone!'",
-          choices: [
-            {
-              text: "Panic and stay on video call while sharing Aadhaar/bank details",
-              safe: false,
-              penalty: 40,
-              redFlag:
-                "There is NO concept of 'Digital Arrest' in law. Police/courts never conduct official interrogation or demand money over WhatsApp/Skype video calls.",
-              nextStep: 1
-            },
-            {
-              text: "Disconnect the call immediately, block number, and verify via official channels / 1930",
-              safe: true,
-              penalty: 0,
-              redFlag:
-                "Scammers create artificial urgency and isolation ('don't tell family') so victims cannot verify the lie.",
-              nextStep: 1
-            }
-          ]
-        },
-        {
-          scammer:
-            "Caller: 'If you don't transfer a refundable security deposit right now, an arrest warrant will be issued in 15 minutes!'",
-          choices: [
-            {
-              text: "Transfer money to 'clear' the case",
-              safe: false,
-              penalty: 60,
-              redFlag:
-                "Law enforcement agencies NEVER ask citizens to transfer money to a bank account or UPI ID to settle a case.",
-              nextStep: null
-            },
-            {
-              text: "Refuse payment, save call details, and report on 1930 / cybercrime.gov.in",
-              safe: true,
-              penalty: 0,
-              redFlag:
-                "Cutting off financial demand immediately stops the scammer's main goal.",
-              nextStep: null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      id: "upi-pin-trap",
-      tabLabel: "2. UPI Collect Trap",
-      kicker: "SCENARIO 02 • PAYMENT REQUEST TRICK",
-      title: "Buyer Sending UPI Collect Request 'To Pay You'",
-      steps: [
-        {
-          scammer:
-            "Online Buyer: 'I am sending Rs 2,500 for your item. Accept the UPI request and enter your UPI PIN to receive money.'",
-          choices: [
-            {
-              text: "Open UPI app, approve request, and enter UPI PIN",
-              safe: false,
-              penalty: 50,
-              redFlag:
-                "Entering your UPI PIN ALWAYS debits (deducts) money from your account—you NEVER need a PIN to receive money.",
-              nextStep: null
-            },
-            {
-              text: "Decline the request and explain that receiving money needs no PIN",
-              safe: true,
-              penalty: 0,
-              redFlag:
-                "Scammers misuse 'Collect Requests' and fake QR codes to trick sellers into paying instead of getting paid.",
-              nextStep: null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      id: "fake-parcel",
-      tabLabel: "3. Fake Courier Link",
-      kicker: "SCENARIO 03 • PHISHING DOMAIN & FEE",
-      title: "SMS Claiming Customs Held Your International Parcel",
-      steps: [
-        {
-          scammer:
-            "SMS: 'IndiaPost/Customs alert: Parcel held due to incomplete address. Pay Rs 49 on http://indiapost-track-verify.xyz/pay'",
-          choices: [
-            {
-              text: "Click the .xyz link and enter card details + OTP",
-              safe: false,
-              penalty: 50,
-              redFlag:
-                "Lookalike domains (.xyz instead of official government/courier domains) and small 'processing fees' harvest card numbers and CVV/OTP.",
-              nextStep: null
-            },
-            {
-              text: "Ignore the link and check tracking directly on the official website/app",
-              safe: true,
-              penalty: 0,
-              redFlag:
-                "Never pay urgent small fees through unverified SMS/WhatsApp links.",
-              nextStep: null
-            }
-          ]
-        }
-      ]
-    }
-  ],
   hi: [
     {
       id: "digital-arrest",
@@ -293,18 +185,132 @@ const SCENARIOS = {
         }
       ]
     }
+  ],
+  en: [
+    {
+      id: "digital-arrest",
+      tabLabel: "1. Digital Arrest Call",
+      kicker: "SCENARIO 01 • VIDEO CALL & FEAR TRAP",
+      title: "Fake Cyber Crime Officer Threatening 'Digital Arrest'",
+      steps: [
+        {
+          scammer:
+            "Unknown Video Call: 'I am calling from Cyber Crime Cell. Your Aadhaar is linked to illegal money laundering. Stay on video call—do not disconnect or tell anyone!'",
+          choices: [
+            {
+              text: "Panic and stay on video call while sharing Aadhaar/bank details",
+              safe: false,
+              penalty: 40,
+              redFlag:
+                "There is NO concept of 'Digital Arrest' in law. Police/courts never conduct official interrogation or demand money over WhatsApp/Skype video calls.",
+              nextStep: 1
+            },
+            {
+              text: "Disconnect the call immediately, block number, and verify via official channels / 1930",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "Scammers create artificial urgency and isolation ('don't tell family') so victims cannot verify the lie.",
+              nextStep: 1
+            }
+          ]
+        },
+        {
+          scammer:
+            "Caller: 'If you don't transfer a refundable security deposit right now, an arrest warrant will be issued in 15 minutes!'",
+          choices: [
+            {
+              text: "Transfer money to 'clear' the case",
+              safe: false,
+              penalty: 60,
+              redFlag:
+                "Law enforcement agencies NEVER ask citizens to transfer money to a bank account or UPI ID to settle a case.",
+              nextStep: null
+            },
+            {
+              text: "Refuse payment, save call details, and report on 1930 / cybercrime.gov.in",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "Cutting off financial demand immediately stops the scammer's main goal.",
+              nextStep: null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "upi-pin-trap",
+      tabLabel: "2. UPI Collect Trap",
+      kicker: "SCENARIO 02 • PAYMENT REQUEST TRICK",
+      title: "Buyer Sending UPI Collect Request 'To Pay You'",
+      steps: [
+        {
+          scammer:
+            "Online Buyer: 'I am sending Rs 2,500 for your item. Accept the UPI request and enter your UPI PIN to receive money.'",
+          choices: [
+            {
+              text: "Open UPI app, approve request, and enter UPI PIN",
+              safe: false,
+              penalty: 50,
+              redFlag:
+                "Entering your UPI PIN ALWAYS debits (deducts) money from your account—you NEVER need a PIN to receive money.",
+              nextStep: null
+            },
+            {
+              text: "Decline the request and explain that receiving money needs no PIN",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "Scammers misuse 'Collect Requests' and fake QR codes to trick sellers into paying instead of getting paid.",
+              nextStep: null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "fake-parcel",
+      tabLabel: "3. Fake Courier Link",
+      kicker: "SCENARIO 03 • PHISHING DOMAIN & FEE",
+      title: "SMS Claiming Customs Held Your International Parcel",
+      steps: [
+        {
+          scammer:
+            "SMS: 'IndiaPost/Customs alert: Parcel held due to incomplete address. Pay Rs 49 on http://indiapost-track-verify.xyz/pay'",
+          choices: [
+            {
+              text: "Click the .xyz link and enter card details + OTP",
+              safe: false,
+              penalty: 50,
+              redFlag:
+                "Lookalike domains (.xyz instead of official government/courier domains) and small 'processing fees' harvest card numbers and CVV/OTP.",
+              nextStep: null
+            },
+            {
+              text: "Ignore the link and check tracking directly on the official website/app",
+              safe: true,
+              penalty: 0,
+              redFlag:
+                "Never pay urgent small fees through unverified SMS/WhatsApp links.",
+              nextStep: null
+            }
+          ]
+        }
+      ]
+    }
   ]
 };
 
-let currentLang = "en";
+let currentLang = "hi";
 let currentScenarioIdx = 0;
 let currentStepIdx = 0;
 let safetyScore = 100;
 let historyLog = [];
 let lastScannedUrl = "";
 
-const langEnBtn = document.getElementById("langEnBtn");
 const langHiBtn = document.getElementById("langHiBtn");
+const langEnBtn = document.getElementById("langEnBtn");
 const tabsEl = document.getElementById("scenarioTabs");
 const kickerEl = document.getElementById("scenarioKicker");
 const titleEl = document.getElementById("scenarioTitle");
@@ -340,9 +346,12 @@ function applyStaticTranslations() {
   urlInputEl.placeholder = t.urlPlaceholder;
   document.getElementById("scanBtn").textContent = t.scanBtn;
   document.getElementById("sampleLabel").textContent = t.sampleLabel;
+  document.getElementById("sampleFakeBank").textContent = t.sampleFakeBank;
+  document.getElementById("sampleRealBank").textContent = t.sampleRealBank;
+  document.getElementById("sampleFakeParcel").textContent = t.sampleFakeParcel;
 
-  langEnBtn.classList.toggle("active", currentLang === "en");
   langHiBtn.classList.toggle("active", currentLang === "hi");
+  langEnBtn.classList.toggle("active", currentLang === "en");
 }
 
 function getScenario(lang, idx) {
@@ -500,14 +509,12 @@ function analyzeUrl(rawInput) {
   const flagsEn = [];
   const flagsHi = [];
 
-  // 1. Protocol check
   if (parsed.protocol === "http:") {
     riskScore += 25;
     flagsEn.push("Uses unencrypted HTTP (no padlock/HTTPS security).");
     flagsHi.push("बिना एन्क्रिप्शन वाला HTTP लिंक है (सुरक्षित HTTPS नहीं है)।");
   }
 
-  // 2. Suspicious TLDs
   const riskyTlds = [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".click", ".buzz", ".loan", ".work"];
   if (riskyTlds.some((tld) => host.endsWith(tld))) {
     riskScore += 35;
@@ -515,7 +522,6 @@ function analyzeUrl(rawInput) {
     flagsHi.push(`संदिग्ध डोमेन एक्सटेंशन (${host.slice(host.lastIndexOf("."))}) का उपयोग हुआ है, जो अक्सर नकली SMS लिंक में दिखता है।`);
   }
 
-  // 3. Brand impersonation check
   const officialMap = {
     sbi: ["onlinesbi.sbi", "sbi.co.in"],
     hdfc: ["hdfcbank.com"],
@@ -546,7 +552,6 @@ function analyzeUrl(rawInput) {
     }
   }
 
-  // 4. Scam keywords in URL
   const lureWords = ["kyc", "verify", "update", "reward", "lottery", "refund", "parcel", "customs", "bill-pay", "free-gift"];
   const matchedWords = lureWords.filter((w) => fullLower.includes(w));
   if (matchedWords.length > 0) {
@@ -555,14 +560,12 @@ function analyzeUrl(rawInput) {
     flagsHi.push(`लिंक में लालच या जल्दबाज़ी वाले शब्द मौजूद हैं: ${matchedWords.join(", ")}।`);
   }
 
-  // 5. Raw IP or @ symbol trick
   if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || trimmed.includes("@")) {
     riskScore += 45;
     flagsEn.push("Uses a raw IP address or '@' redirect trick instead of a genuine organization domain.");
     flagsHi.push("असली संस्था के डोमेन के बजाय सीधे IP एड्रेस या '@' रीडायरेक्ट ट्रिक का उपयोग किया गया है।");
   }
 
-  // 6. URL shorteners
   const shorteners = ["bit.ly", "tinyurl.com", "t.co", "rb.gy", "cutt.ly", "is.gd"];
   if (shorteners.includes(host)) {
     riskScore += 25;
@@ -647,8 +650,8 @@ function resetSimulation() {
   renderSimulationView();
 }
 
-langEnBtn.addEventListener("click", () => setLanguage("en"));
 langHiBtn.addEventListener("click", () => setLanguage("hi"));
+langEnBtn.addEventListener("click", () => setLanguage("en"));
 resetBtnEl.addEventListener("click", resetSimulation);
 
 resetSimulation();

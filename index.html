@@ -1,94 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScamShield Live — Interactive Cyber Scam Simulator &amp; Link Checker</title>
+  <title>ScamShield Live — साइबर स्कैम सिम्युलेटर और लिंक चेकर</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- TOP CREATOR THUMBNAIL / HEADER -->
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="container header-grid">
+      <!-- Left: Brand -->
       <div class="brand-group">
         <span class="shield-icon" aria-hidden="true">🛡️</span>
         <div>
           <span class="brand-title">ScamShield Live</span>
-          <span class="brand-sub" id="brandSub">Interactive Cyber Scam Simulator</span>
+          <span class="brand-sub" id="brandSub">इंटरैक्टिव साइबर स्कैम सिम्युलेटर</span>
         </div>
       </div>
 
-      <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" id="langEnBtn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" id="langHiBtn" data-lang="hi">हिंदी</button>
-        </div>
-
-        <div class="creator-thumbnail top-creator" aria-label="Created by Bhavesh Bhardwaj">
+      <!-- Center: Creator Thumbnail (Top Center) -->
+      <div class="creator-center-wrap">
+        <div class="creator-thumbnail" aria-label="Created by Bhavesh Bhardwaj">
           <span class="creator-avatar">BB</span>
           <div class="creator-meta">
-            <span class="creator-tag" id="topCreatorTag">CREATOR</span>
+            <span class="creator-tag" id="topCreatorTag">निर्माता / CREATOR</span>
             <strong class="creator-name">Created by Bhavesh Bhardwaj</strong>
           </div>
+        </div>
+      </div>
+
+      <!-- Right: Language Switcher (Default Hindi) -->
+      <div class="lang-wrap">
+        <div class="lang-toggle" role="group" aria-label="भाषा बदलें / Language Switcher">
+          <button type="button" class="lang-btn active" id="langHiBtn" data-lang="hi">हिंदी</button>
+          <button type="button" class="lang-btn" id="langEnBtn" data-lang="en">EN</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container main-content">
-    <section class="hero-card">
-      <div class="badge-pill" id="badgePill">Live Audience Simulator • Mobile &amp; Stage Ready</div>
-      <h1 id="heroTitle">Spot Real Cyber Scams Before They Trap You</h1>
+    <!-- 1. Hero & Scenario Selector -->
+    <section class="card hero-card">
+      <div class="badge-pill" id="badgePill">लाइव ऑडियंस सिम्युलेटर • मोबाइल और स्टेज के लिए तैयार</div>
+      <h1 id="heroTitle">फंसने से पहले असली साइबर स्कैम को पहचानें</h1>
       <p class="hero-desc" id="heroDesc">
-        Choose a realistic scam scenario below or paste any suspicious SMS/WhatsApp link in the Link Scanner to check if it looks fake or safe.
+        नीचे दिए गए स्कैम सिमुलेशन को आज़माएं या SMS/WhatsApp पर आए किसी भी संदिग्ध लिंक को नीचे लिंक चेकर में पेस्ट करके जांचें।
       </p>
 
       <div class="scenario-tabs" id="scenarioTabs" role="tablist" aria-label="Scam Scenarios"></div>
     </section>
 
+    <!-- 2. Simulator + Red Flags Sidebar -->
     <section class="simulator-grid">
-      <div class="simulator-panel">
+      <div class="card simulator-panel">
         <div class="panel-top">
           <div>
-            <span class="scenario-kicker" id="scenarioKicker">SCENARIO</span>
-            <h2 id="scenarioTitle">Loading...</h2>
+            <span class="kicker" id="scenarioKicker">परिदृश्य</span>
+            <h2 id="scenarioTitle">लोड हो रहा है...</h2>
           </div>
           <div class="score-box">
-            <span id="scoreLabel">Safety Score</span>
+            <span id="scoreLabel">सुरक्षा स्कोर</span>
             <strong id="safetyScore">100</strong>
           </div>
         </div>
 
         <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
-
         <div class="choices-area" id="choicesArea"></div>
       </div>
 
-      <aside class="intel-panel">
-        <h3 id="intelHeading">Key Red Flags &amp; Rule</h3>
-        <div class="intel-card" id="intelCard">
-          <p class="muted" id="intelPlaceholder">Make a choice in the simulation to inspect how the scam works and how to stay safe.</p>
+      <aside class="card intel-panel">
+        <h3 id="intelHeading">मुख्य खतरे के संकेत और नियम</h3>
+        <div class="intel-box" id="intelCard">
+          <p class="muted" id="intelPlaceholder">
+            यह समझने के लिए कि ठगी कैसे होती है और कैसे बचें, सिम्युलेटर में कोई विकल्प चुनें।
+          </p>
         </div>
 
-        <div class="helpline-card">
-          <h4 id="helplineTitle">India Cyber Helpline</h4>
-          <p id="helplineText"><strong>1930</strong> or <strong>cybercrime.gov.in</strong> — Report financial cyber fraud immediately.</p>
+        <div class="helpline-box">
+          <h4 id="helplineTitle">भारत साइबर हेल्पलाइन</h4>
+          <p id="helplineText">
+            <strong>1930</strong> या <strong>cybercrime.gov.in</strong> — वित्तीय साइबर धोखाधड़ी की तुरंत शिकायत करें।
+          </p>
         </div>
 
-        <button class="reset-btn" id="resetBtn" type="button">Restart Scenario</button>
+        <button class="reset-btn" id="resetBtn" type="button">फिर से शुरू करें</button>
       </aside>
     </section>
 
-    <!-- NEW FEATURE: SUSPICIOUS LINK CHECKER -->
-    <section class="scanner-card" aria-labelledby="scannerHeading">
-      <div class="scanner-header">
-        <div>
-          <span class="scenario-kicker" id="scannerKicker">LIVE URL SAFETY TOOL</span>
-          <h2 id="scannerHeading">Suspicious Link Checker (Fake vs Real)</h2>
-          <p class="scanner-sub" id="scannerSub">
-            Paste any link received via SMS, WhatsApp, or email to detect phishing domains, fake brand names, and scam patterns.
-          </p>
-        </div>
+    <!-- 3. Organized Suspicious Link Checker -->
+    <section class="card scanner-card" aria-labelledby="scannerHeading">
+      <div class="scanner-top">
+        <span class="kicker" id="scannerKicker">लाइव लिंक सुरक्षा टूल</span>
+        <h2 id="scannerHeading">संदिग्ध लिंक चेकर (नकली बनाम असली)</h2>
+        <p class="scanner-sub" id="scannerSub">
+          SMS, WhatsApp या ईमेल पर आए किसी भी लिंक को यहां पेस्ट करें और जानें कि वह नकली या जोखिम भरा तो नहीं है।
+        </p>
       </div>
 
       <form class="scanner-form" id="linkCheckForm">
@@ -96,35 +103,34 @@
           type="text"
           id="urlInput"
           class="url-input"
-          placeholder="Paste link here e.g. http://sbi-kyc-update.xyz/login"
+          placeholder="यहां लिंक पेस्ट करें जैसे http://sbi-kyc-update.xyz/login"
           autocomplete="off"
           spellcheck="false"
         />
-        <button type="submit" class="scan-btn" id="scanBtn">Check Link</button>
+        <button type="submit" class="scan-btn" id="scanBtn">लिंक जांचें</button>
       </form>
 
       <div class="sample-pills">
-        <span class="sample-label" id="sampleLabel">Try sample links:</span>
-        <button type="button" class="sample-btn" data-url="http://sbi-kyc-verify.xyz/update">Fake Bank Link</button>
-        <button type="button" class="sample-btn" data-url="https://www.onlinesbi.sbi">Official SBI</button>
-        <button type="button" class="sample-btn" data-url="http://indiapost-parcel-fee.top/pay">Fake Courier Link</button>
+        <span class="sample-label" id="sampleLabel">उदाहरण लिंक आज़माएं:</span>
+        <button type="button" class="sample-btn" data-url="http://sbi-kyc-verify.xyz/update" id="sampleFakeBank">नकली बैंक लिंक</button>
+        <button type="button" class="sample-btn" data-url="https://www.onlinesbi.sbi" id="sampleRealBank">असली SBI</button>
+        <button type="button" class="sample-btn" data-url="http://indiapost-parcel-fee.top/pay" id="sampleFakeParcel">नकली पार्सल लिंक</button>
       </div>
 
       <div class="scan-result hidden" id="scanResult" aria-live="polite"></div>
     </section>
   </main>
 
-  <!-- BOTTOM CREATOR THUMBNAIL / FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="creator-thumbnail bottom-creator" aria-label="Created by Bhavesh Bhardwaj">
+      <div class="creator-thumbnail" aria-label="Created by Bhavesh Bhardwaj">
         <span class="creator-avatar">BB</span>
         <div class="creator-meta">
-          <span class="creator-tag" id="bottomCreatorTag">PROJECT BY</span>
+          <span class="creator-tag" id="bottomCreatorTag">प्रोजेक्ट निर्माता</span>
           <strong class="creator-name">Created by Bhavesh Bhardwaj</strong>
         </div>
       </div>
-      <p class="footer-note" id="footerNote">Cybersecurity Awareness Project • Built for Live Public Demonstration</p>
+      <p class="footer-note" id="footerNote">साइबर सुरक्षा जागरूकता प्रोजेक्ट • लाइव पब्लिक डेमो के लिए तैयार</p>
     </div>
   </footer>
 
