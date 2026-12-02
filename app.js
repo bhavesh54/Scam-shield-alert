@@ -6,7 +6,7 @@ const UI_TEXT = {
     badgePill: "Live Audience Simulator • Mobile & Stage Ready",
     heroTitle: "Spot Real Cyber Scams Before They Trap You",
     heroDesc:
-      "Choose a realistic scam scenario below. Test your decision on your phone, see how scammers pressure victims, and learn the exact red flags.",
+      "Choose a realistic scam scenario below or paste any suspicious SMS/WhatsApp link in the Link Scanner to check if it looks fake or safe.",
     scoreLabel: "Safety Score",
     intelHeading: "Key Red Flags & Rule",
     intelPlaceholder:
@@ -22,7 +22,14 @@ const UI_TEXT = {
     completeText: (score) =>
       `Final Safety Score: ${score}/100. Tap "Restart Scenario" to test again with the audience.`,
     safeVerdict: "✓ Safe Decision (−0 pts)",
-    riskVerdict: (penalty) => `⚠ High-Risk Trap (−${penalty} pts)`
+    riskVerdict: (penalty) => `⚠ High-Risk Trap (−${penalty} pts)`,
+    scannerKicker: "LIVE URL SAFETY TOOL",
+    scannerHeading: "Suspicious Link Checker (Fake vs Real)",
+    scannerSub:
+      "Paste any link received via SMS, WhatsApp, or email to detect phishing domains, fake brand names, and scam patterns.",
+    urlPlaceholder: "Paste link here e.g. http://sbi-kyc-update.xyz/login",
+    scanBtn: "Check Link",
+    sampleLabel: "Try sample links:"
   },
   hi: {
     brandSub: "इंटरैक्टिव साइबर स्कैम सिम्युलेटर",
@@ -31,7 +38,7 @@ const UI_TEXT = {
     badgePill: "लाइव ऑडियंस सिम्युलेटर • मोबाइल और स्टेज के लिए तैयार",
     heroTitle: "फंसने से पहले असली साइबर स्कैम को पहचानें",
     heroDesc:
-      "नीचे दिए गए असली जैसे स्कैम में से कोई एक चुनें। अपने फ़ोन पर फैसला आज़माएं, देखें ठग कैसे दबाव बनाते हैं, और मुख्य खतरे के संकेत सीखें।",
+      "नीचे दिए गए स्कैम सिमुलेशन को आज़माएं या SMS/WhatsApp पर आए किसी भी संदिग्ध लिंक को नीचे लिंक चेकर में पेस्ट करके जांचें।",
     scoreLabel: "सुरक्षा स्कोर",
     intelHeading: "मुख्य खतरे के संकेत और नियम",
     intelPlaceholder:
@@ -47,7 +54,14 @@ const UI_TEXT = {
     completeText: (score) =>
       `अंतिम सुरक्षा स्कोर: ${score}/100। दर्शक के साथ दोबारा आज़माने के लिए "फिर से शुरू करें" दबाएं।`,
     safeVerdict: "✓ सुरक्षित निर्णय (−0 अंक)",
-    riskVerdict: (penalty) => `⚠ उच्च जोखिम वाला जाल (−${penalty} अंक)`
+    riskVerdict: (penalty) => `⚠ उच्च जोखिम वाला जाल (−${penalty} अंक)`,
+    scannerKicker: "लाइव लिंक सुरक्षा टूल",
+    scannerHeading: "संदिग्ध लिंक चेकर (नकली बनाम असली)",
+    scannerSub:
+      "SMS, WhatsApp या ईमेल पर आए किसी भी लिंक को यहां पेस्ट करें और जानें कि वह नकली या जोखिम भरा तो नहीं है।",
+    urlPlaceholder: "यहां लिंक पेस्ट करें जैसे http://sbi-kyc-update.xyz/login",
+    scanBtn: "लिंक जांचें",
+    sampleLabel: "उदाहरण लिंक आज़माएं:"
   }
 };
 
@@ -287,6 +301,7 @@ let currentScenarioIdx = 0;
 let currentStepIdx = 0;
 let safetyScore = 100;
 let historyLog = [];
+let lastScannedUrl = "";
 
 const langEnBtn = document.getElementById("langEnBtn");
 const langHiBtn = document.getElementById("langHiBtn");
@@ -298,6 +313,10 @@ const chatFeedEl = document.getElementById("chatFeed");
 const choicesAreaEl = document.getElementById("choicesArea");
 const intelCardEl = document.getElementById("intelCard");
 const resetBtnEl = document.getElementById("resetBtn");
+
+const linkCheckForm = document.getElementById("linkCheckForm");
+const urlInputEl = document.getElementById("urlInput");
+const scanResultEl = document.getElementById("scanResult");
 
 function applyStaticTranslations() {
   const t = UI_TEXT[currentLang];
@@ -314,6 +333,13 @@ function applyStaticTranslations() {
   document.getElementById("helplineText").innerHTML = t.helplineText;
   document.getElementById("resetBtn").textContent = t.resetBtn;
   document.getElementById("footerNote").textContent = t.footerNote;
+
+  document.getElementById("scannerKicker").textContent = t.scannerKicker;
+  document.getElementById("scannerHeading").textContent = t.scannerHeading;
+  document.getElementById("scannerSub").textContent = t.scannerSub;
+  urlInputEl.placeholder = t.urlPlaceholder;
+  document.getElementById("scanBtn").textContent = t.scanBtn;
+  document.getElementById("sampleLabel").textContent = t.sampleLabel;
 
   langEnBtn.classList.toggle("active", currentLang === "en");
   langHiBtn.classList.toggle("active", currentLang === "hi");
@@ -383,7 +409,6 @@ function renderSimulationView() {
   chatFeedEl.innerHTML = "";
   choicesAreaEl.innerHTML = "";
 
-  // Replay conversation history in current language
   historyLog.forEach((entry) => {
     if (entry.type === "scammer") {
       const msg = getScenario(currentLang, currentScenarioIdx).steps[entry.stepIdx].scammer;
@@ -450,12 +475,167 @@ function handleChoice(step, choice, choiceIdx) {
   }
 }
 
+/* URL / Link Analysis Logic */
+function analyzeUrl(rawInput) {
+  const trimmed = rawInput.trim();
+  if (!trimmed) return;
+  lastScannedUrl = trimmed;
+
+  const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
+  let parsed;
+  try {
+    parsed = new URL(normalized);
+  } catch {
+    scanResultEl.classList.remove("hidden");
+    scanResultEl.innerHTML =
+      currentLang === "hi"
+        ? `<div class="risk-badge risk-high">⚠ अमान्य लिंक फ़ॉर्मेट</div><p>कृपया सही वेब लिंक पेस्ट करें (जैसे https://example.com)।</p>`
+        : `<div class="risk-badge risk-high">⚠ Invalid Link Format</div><p>Please paste a valid web URL (for example, https://example.com).</p>`;
+    return;
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  const fullLower = normalized.toLowerCase();
+  let riskScore = 0;
+  const flagsEn = [];
+  const flagsHi = [];
+
+  // 1. Protocol check
+  if (parsed.protocol === "http:") {
+    riskScore += 25;
+    flagsEn.push("Uses unencrypted HTTP (no padlock/HTTPS security).");
+    flagsHi.push("बिना एन्क्रिप्शन वाला HTTP लिंक है (सुरक्षित HTTPS नहीं है)।");
+  }
+
+  // 2. Suspicious TLDs
+  const riskyTlds = [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".click", ".buzz", ".loan", ".work"];
+  if (riskyTlds.some((tld) => host.endsWith(tld))) {
+    riskScore += 35;
+    flagsEn.push(`Uses high-risk domain extension (${host.slice(host.lastIndexOf("."))}), commonly abused in SMS scams.`);
+    flagsHi.push(`संदिग्ध डोमेन एक्सटेंशन (${host.slice(host.lastIndexOf("."))}) का उपयोग हुआ है, जो अक्सर नकली SMS लिंक में दिखता है।`);
+  }
+
+  // 3. Brand impersonation check
+  const officialMap = {
+    sbi: ["onlinesbi.sbi", "sbi.co.in"],
+    hdfc: ["hdfcbank.com"],
+    icici: ["icicibank.com"],
+    paytm: ["paytm.com"],
+    phonepe: ["phonepe.com"],
+    indiapost: ["indiapost.gov.in"],
+    epfo: ["epfindia.gov.in"],
+    irctc: ["irctc.co.in"],
+    amazon: ["amazon.in", "amazon.com"],
+    flipkart: ["flipkart.com"]
+  };
+
+  for (const [brand, allowedDomains] of Object.entries(officialMap)) {
+    if (host.includes(brand)) {
+      const isOfficial = allowedDomains.some(
+        (domain) => host === domain || host.endsWith(`.${domain}`)
+      );
+      if (!isOfficial) {
+        riskScore += 45;
+        flagsEn.push(
+          `Brand lookalike warning: Mentions "${brand.toUpperCase()}" but actual domain is "${host}", not the official site.`
+        );
+        flagsHi.push(
+          `नकली ब्रांड चेतावनी: लिंक में "${brand.toUpperCase()}" नाम है, लेकिन असली डोमेन "${host}" आधिकारिक वेबसाइट नहीं है।`
+        );
+      }
+    }
+  }
+
+  // 4. Scam keywords in URL
+  const lureWords = ["kyc", "verify", "update", "reward", "lottery", "refund", "parcel", "customs", "bill-pay", "free-gift"];
+  const matchedWords = lureWords.filter((w) => fullLower.includes(w));
+  if (matchedWords.length > 0) {
+    riskScore += 20;
+    flagsEn.push(`Contains urgency/lure keywords in URL: ${matchedWords.join(", ")}.`);
+    flagsHi.push(`लिंक में लालच या जल्दबाज़ी वाले शब्द मौजूद हैं: ${matchedWords.join(", ")}।`);
+  }
+
+  // 5. Raw IP or @ symbol trick
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || trimmed.includes("@")) {
+    riskScore += 45;
+    flagsEn.push("Uses a raw IP address or '@' redirect trick instead of a genuine organization domain.");
+    flagsHi.push("असली संस्था के डोमेन के बजाय सीधे IP एड्रेस या '@' रीडायरेक्ट ट्रिक का उपयोग किया गया है।");
+  }
+
+  // 6. URL shorteners
+  const shorteners = ["bit.ly", "tinyurl.com", "t.co", "rb.gy", "cutt.ly", "is.gd"];
+  if (shorteners.includes(host)) {
+    riskScore += 25;
+    flagsEn.push("Shortened URL hides the real destination website—verify before opening.");
+    flagsHi.push("छोटा (Shortened) लिंक असली वेबसाइट को छुपाता है—खोलने से पहले जांचें।");
+  }
+
+  riskScore = Math.min(100, riskScore);
+  const flags = currentLang === "hi" ? flagsHi : flagsEn;
+
+  let badgeClass = "risk-low";
+  let verdictLabel =
+    currentLang === "hi"
+      ? `✓ कम जोखिम / सुरक्षित दिखता है (Risk: ${riskScore}/100)`
+      : `✓ Low Risk / Looks Standard (Risk: ${riskScore}/100)`;
+
+  if (riskScore >= 50) {
+    badgeClass = "risk-high";
+    verdictLabel =
+      currentLang === "hi"
+        ? `🚨 उच्च जोखिम — संभावित नकली/फ़िशिंग लिंक (Risk: ${riskScore}/100)`
+        : `🚨 High Risk — Likely Fake / Phishing Link (Risk: ${riskScore}/100)`;
+  } else if (riskScore >= 20) {
+    badgeClass = "risk-medium";
+    verdictLabel =
+      currentLang === "hi"
+        ? `⚠ संदिग्ध लिंक — सावधानी बरतें (Risk: ${riskScore}/100)`
+        : `⚠ Suspicious Link — Proceed With Caution (Risk: ${riskScore}/100)`;
+  }
+
+  const defaultNote =
+    currentLang === "hi"
+      ? "कोई स्पष्ट फ़िशिंग पैटर्न नहीं मिला, फिर भी संवेदनशील जानकारी (OTP/PIN) कभी साझा न करें।"
+      : "No obvious phishing pattern detected, but still never share OTP, UPI PIN, or card CVV.";
+
+  const domainLabel = currentLang === "hi" ? "जांचा गया मुख्य डोमेन:" : "Detected Root Host:";
+
+  scanResultEl.classList.remove("hidden");
+  scanResultEl.innerHTML = `
+    <div class="result-top">
+      <span class="risk-badge ${badgeClass}">${verdictLabel}</span>
+    </div>
+    <div class="domain-breakdown"><strong>${domainLabel}</strong> ${host}</div>
+    ${
+      flags.length > 0
+        ? `<ul class="flag-list">${flags.map((f) => `<li>${f}</li>`).join("")}</ul>`
+        : `<p class="muted">${defaultNote}</p>`
+    }
+  `;
+}
+
+linkCheckForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  analyzeUrl(urlInputEl.value);
+});
+
+document.querySelectorAll(".sample-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const sample = btn.getAttribute("data-url");
+    urlInputEl.value = sample;
+    analyzeUrl(sample);
+  });
+});
+
 function setLanguage(lang) {
   if (lang === currentLang) return;
   currentLang = lang;
   applyStaticTranslations();
   renderTabs();
   renderSimulationView();
+  if (lastScannedUrl) {
+    analyzeUrl(lastScannedUrl);
+  }
 }
 
 function resetSimulation() {

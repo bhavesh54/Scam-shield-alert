@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScamShield Live — Interactive Cyber Scam Simulator</title>
+  <title>ScamShield Live — Interactive Cyber Scam Simulator &amp; Link Checker</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -40,7 +40,7 @@
       <div class="badge-pill" id="badgePill">Live Audience Simulator • Mobile &amp; Stage Ready</div>
       <h1 id="heroTitle">Spot Real Cyber Scams Before They Trap You</h1>
       <p class="hero-desc" id="heroDesc">
-        Choose a realistic scam scenario below. Test your decision on your phone, see how scammers pressure victims, and learn the exact red flags.
+        Choose a realistic scam scenario below or paste any suspicious SMS/WhatsApp link in the Link Scanner to check if it looks fake or safe.
       </p>
 
       <div class="scenario-tabs" id="scenarioTabs" role="tablist" aria-label="Scam Scenarios"></div>
@@ -77,6 +77,40 @@
 
         <button class="reset-btn" id="resetBtn" type="button">Restart Scenario</button>
       </aside>
+    </section>
+
+    <!-- NEW FEATURE: SUSPICIOUS LINK CHECKER -->
+    <section class="scanner-card" aria-labelledby="scannerHeading">
+      <div class="scanner-header">
+        <div>
+          <span class="scenario-kicker" id="scannerKicker">LIVE URL SAFETY TOOL</span>
+          <h2 id="scannerHeading">Suspicious Link Checker (Fake vs Real)</h2>
+          <p class="scanner-sub" id="scannerSub">
+            Paste any link received via SMS, WhatsApp, or email to detect phishing domains, fake brand names, and scam patterns.
+          </p>
+        </div>
+      </div>
+
+      <form class="scanner-form" id="linkCheckForm">
+        <input
+          type="text"
+          id="urlInput"
+          class="url-input"
+          placeholder="Paste link here e.g. http://sbi-kyc-update.xyz/login"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="submit" class="scan-btn" id="scanBtn">Check Link</button>
+      </form>
+
+      <div class="sample-pills">
+        <span class="sample-label" id="sampleLabel">Try sample links:</span>
+        <button type="button" class="sample-btn" data-url="http://sbi-kyc-verify.xyz/update">Fake Bank Link</button>
+        <button type="button" class="sample-btn" data-url="https://www.onlinesbi.sbi">Official SBI</button>
+        <button type="button" class="sample-btn" data-url="http://indiapost-parcel-fee.top/pay">Fake Courier Link</button>
+      </div>
+
+      <div class="scan-result hidden" id="scanResult" aria-live="polite"></div>
     </section>
   </main>
 
